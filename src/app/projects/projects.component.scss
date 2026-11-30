@@ -1,169 +1,156 @@
-#projects-content {
-  padding-top: 100px;
-  padding-bottom: 24px;
-}
-
-#projects-content #content-card {
-  background-color: rgba(212, 211, 211, 0.986);
+#content-card {
   max-width: 1100px;
-  width: calc(100% - 90px);
-  margin: 0 auto;
-  border-radius: 15px;
-  box-shadow: 0px 10px 10px 5px rgba(0, 0, 0, 0.2);
-  position: relative;
-  z-index: 5;
-  height: auto;
 }
 
-#projects-content mat-card-content#content {
-  display: block;
-  width: 100%;
-  margin: 0;
+#content {
   padding: 28px 32px 32px;
-  box-sizing: border-box;
-  text-align: left;
-  font-size: 16px;
 }
 
-#projects-content #title {
+#title {
   font-size: 38px;
   margin: 0 0 8px;
   text-align: center;
 }
 
-#projects-content .intro {
+.intro {
   font-size: 19px;
   line-height: 1.5;
-  margin-bottom: 28px;
+  margin: 0 0 28px;
   color: #333;
   text-align: center;
 }
 
-#projects-content .project-card {
+.project-card {
   padding: 20px 0;
-  border-top: 1px solid rgba(75, 0, 130, 0.25);
+  border-top: 1px solid #4b008240;
 
   &:first-of-type {
-    border-top: none;
+    border-top: 0;
     padding-top: 0;
   }
 }
 
-#projects-content .project-header {
+.project-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 10px;
-
-  h2 {
-    margin: 0;
-    font-size: 27px;
-
-    a,
-    span {
-      color: #1e3a5f;
-    }
-
-    a {
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
 }
 
-#projects-content .tagline {
-  margin: 4px 0 0;
-  font-style: italic;
-  color: #2563ab;
+h2 {
+  margin: 0;
+  font-size: 27px;
 }
 
-#projects-content .visit-link {
-  white-space: nowrap;
-  color: #2563eb;
+h2,
+strong {
+  color: #1e3a5f;
+}
+
+a {
+  color: inherit;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 17px;
 
   &:hover {
     text-decoration: underline;
   }
 }
 
-#projects-content .description {
-  font-size: 19px;
+.tagline {
+  margin: 4px 0 0;
+  font-style: italic;
+  color: #2563ab;
+}
+
+.visit-link {
+  white-space: nowrap;
+  color: #2563eb;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.description {
+  font-size: 18px;
   line-height: 1.55;
   margin: 0 0 12px;
 }
 
-#projects-content .tech-stack {
+.tech-stack {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
 
-#projects-content .tech-chip {
-  background-color: rgb(52, 33, 73);
-  color: rgb(212, 211, 211, 0.986);
+.tech-chip {
+  background: #342149;
+  color: #d4d3d3;
   padding: 4px 12px;
   border-radius: 12px;
   font-size: 14px;
 }
 
-#projects-content .screenshots {
+.highlights {
+  margin: 0 0 18px;
+  padding-left: 1.35rem;
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.screenshots {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
 
-  figure {
-    margin: 0;
-  }
+figure {
+  margin: 0;
+}
 
-  .screenshot-link {
-    display: block;
-    cursor: zoom-in;
-    border-radius: 8px;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+figcaption {
+  font-size: 14px;
+  color: #555;
+  margin-top: 6px;
+}
 
-    &:hover img {
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    }
+.screenshot-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  border-radius: 8px;
+}
 
-    &:focus-visible {
-      outline: 2px solid #27c93f;
-      outline-offset: 2px;
-    }
-  }
+.screenshots img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+  border: 1px solid #00000026;
+  box-shadow: 0 4px 12px #0000001f;
+  display: block;
+  transition: box-shadow 0.2s;
 
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    display: block;
-    transition: box-shadow 0.2s ease;
-  }
-
-  figcaption {
-    font-size: 14px;
-    color: #555;
-    margin-top: 6px;
-    line-height: 1.3;
+  &:hover {
+    box-shadow: 0 6px 16px #00000038;
   }
 }
 
 @media (max-width: 768px) {
-  #projects-content #content-card {
-    width: calc(100% - 32px);
+  #content {
+    padding: 20px 18px 24px;
   }
 
-  #projects-content .screenshots {
+  .screenshots {
     grid-template-columns: 1fr;
   }
 }

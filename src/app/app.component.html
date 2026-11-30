@@ -1,37 +1,43 @@
-<div id="all-content" [class.home-active]="isActivePage('home')">
-    <header>
-        <div id="nav-container">
-            <ng-container *ngFor="let page of pages | keyvalue: keepOrder">
-                <button
-                    mat-button
-                    [class.nav-active]="isActivePage(page.key)"
-                    (click)="onNavButtonClick(page.key)">
-                    {{ page.value.display }}
-                </button>
-            </ng-container>
-        </div>
-    </header>
-    <div id="body">
-        <home-component *ngIf="pages['home'].status">
-        </home-component>
-        <about-component *ngIf="pages['about'].status">
-        </about-component>
-        <projects-component *ngIf="pages['projects'].status">
-        </projects-component>
-        <resume-component *ngIf="pages['resume'].status">
-        </resume-component>
-    </div>
+<div id="all-content" [class.home-active]="isHomeRoute">
+  <header>
+    <nav id="nav-container" aria-label="Primary navigation">
+      <a
+        mat-button
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="nav-active"
+        [routerLinkActiveOptions]="{ exact: item.exact }">
+        {{ item.label }}
+      </a>
+    </nav>
+  </header>
+  <main id="body">
+    <router-outlet></router-outlet>
+  </main>
 </div>
-<div id="footer">
-    <div id="social-links">
-        <a href="https://www.linkedin.com/in/evan-a-23b60810b/" title="Evan's LinkedIn">
-            <fa-icon [icon]="faLinkedin" size="2x">LinkedIn</fa-icon>
-        </a>
-        <a href="https://github.com/evanalexander012/" title="Evan's Github">
-            <fa-icon [icon]="faGithub" size="2x">Github</fa-icon>
-        </a>
-        <a href="mailto:evanalexander012@gmail.com" title="Evan's Email">
-            <fa-icon [icon]="faEnvelope" size="2x">Gmail</fa-icon>
-        </a>
-    </div>
-</div>
+<footer id="footer">
+  <div id="social-links">
+    <a
+      href="https://www.linkedin.com/in/evan-a-23b60810b/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Evan Alexander on LinkedIn"
+      title="Evan Alexander on LinkedIn">
+      <fa-icon [icon]="faLinkedin" size="2x" aria-hidden="true"></fa-icon>
+    </a>
+    <a
+      href="https://github.com/evanalexander012/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Evan Alexander on GitHub"
+      title="Evan Alexander on GitHub">
+      <fa-icon [icon]="faGithub" size="2x" aria-hidden="true"></fa-icon>
+    </a>
+    <a
+      href="mailto:evanalexander012@gmail.com"
+      aria-label="Email Evan Alexander"
+      title="Email Evan Alexander">
+      <fa-icon [icon]="faEnvelope" size="2x" aria-hidden="true"></fa-icon>
+    </a>
+  </div>
+</footer>

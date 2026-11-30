@@ -1,7 +1,14 @@
-<div id="resume-content">
-  <div id="content-card">
+<div id="resume-content" class="page-shell">
+  <div id="content-card" class="page-card">
     <div class="download-row">
-      <button mat-stroked-button (click)="downloadResume()">
+      <a
+        mat-flat-button
+        class="pdf-btn"
+        [href]="pdfUrl"
+        download="Evan_Alexander_Resume.pdf"
+        >Download Resume (PDF)</a
+      >
+      <button mat-stroked-button type="button" (click)="downloadResume()">
         Download Resume (DOCX)
       </button>
     </div>
@@ -12,9 +19,7 @@
         <p class="subtitle">{{ resume.title }}</p>
         <p class="contact-line">
           {{ resume.contact.location }} |
-          <a [href]="phoneHref">{{ resume.contact.phone }}</a>
-          |
-          {{ resume.contact.email }}
+          <a [href]="'mailto:' + resume.contact.email">{{ resume.contact.email }}</a>
           |
           <a
             [href]="resume.contact.websiteUrl"
@@ -46,12 +51,17 @@
               <strong class="employer">{{ job.employer }}</strong>
               <span class="job-location"> | {{ job.location }}</span>
             </div>
-            <span class="job-dates">{{ job.dates }}</span>
           </div>
-          <p class="role-title">{{ job.title }}</p>
-          <ul>
-            <li *ngFor="let bullet of job.bullets">{{ bullet }}</li>
-          </ul>
+
+          <ng-container *ngFor="let role of job.roles">
+            <div class="role-row" [class.sub-role]="!role.bullets?.length">
+              <span class="role-title">{{ role.title }}</span>
+              <span class="job-dates">{{ role.dates }}</span>
+            </div>
+            <ul *ngIf="role.bullets?.length">
+              <li *ngFor="let bullet of role.bullets">{{ bullet }}</li>
+            </ul>
+          </ng-container>
         </div>
       </section>
 
@@ -59,17 +69,24 @@
         <h3>Projects</h3>
 
         <div class="job" *ngFor="let project of resume.projects">
-          <p class="project-line">
-            <strong>{{ project.name }}</strong> |
-            <a
-              [href]="project.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{ projectDisplayUrl(project.url) }}</a
-            >
-            | {{ project.tech }}
-          </p>
+          <div class="project-header-row">
+            <div>
+              <strong class="employer">{{ project.name }}</strong> |
+              <a
+                [href]="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ projectDisplayUrl(project.url) }}</a
+              >
+            </div>
+            <span class="project-tech">{{ project.tech }}</span>
+          </div>
           <p class="project-description">{{ project.description }}</p>
+          <ul class="project-bullets" *ngIf="project.bullets?.length">
+            <li *ngFor="let b of project.bullets">
+              <strong>{{ b.lead }}:</strong> {{ b.text }}
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -78,13 +95,13 @@
         <div class="job-header">
           <div>
             <strong class="employer">{{ resume.education.school }}</strong>
-            <span class="job-location">
-              | {{ resume.education.location }}</span>
-            <p class="degree">{{ resume.education.degree }}</p>
-            <p class="minor">{{ resume.education.minor }}</p>
+            <span class="job-location"> | {{ resume.education.location }}</span>
           </div>
           <span class="job-dates">{{ resume.education.date }}</span>
         </div>
+        <p class="degree">
+          {{ resume.education.degree }} · {{ resume.education.minor }}
+        </p>
       </section>
 
       <section>

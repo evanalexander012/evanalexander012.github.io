@@ -1,50 +1,39 @@
-#about-content {
-    padding-top: 150px;
+#content-card {
+  max-width: 1250px;
 }
 
-#about-content #content-card {
-    background-color: rgba(212, 211, 211, 0.986);
-    max-width: 1250px;
-    width: calc(100% - 90px);
-    height: auto;
-    margin: 0 auto;
-    border-radius: 15px;
-    box-shadow: 0px 10px 10px 5px rgba(0,0,0,0.2);
-    position: relative;
-    z-index: 2;
+mat-card-content#content {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 32px 40px;
+  box-sizing: border-box;
+  text-align: left;
+  font-size: 16px;
 }
 
-#about-content mat-card-content#content {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 32px 40px;
-    box-sizing: border-box;
-    text-align: left;
-    font-size: 16px;
+#title {
+  font-size: 33.5px;
+  text-align: center;
+  margin: 0 0 24px;
 }
 
-#about-content #title {
-    font-size: 33.5px;
-    text-align: center;
-    margin-top: 0;
+p {
+  font-size: 19.5px;
+  line-height: 27px;
+  margin: 0 0 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
-#about-content p {
-    font-size: 19.5px;
-    line-height: 27px;
-}
-
-#about-content a {
-    text-decoration: none;
+a {
+  text-decoration: none;
 }
 
 @media (max-width: 768px) {
-    #about-content {
-        padding-top: 100px;
-    }
-
-    #about-content #content-card {
-        width: calc(100% - 32px);
-    }
+  mat-card-content#content {
+    padding: 24px 20px;
+  }
 }

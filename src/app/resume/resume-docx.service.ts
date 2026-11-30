@@ -12,7 +12,7 @@ import {
   TextRun,
 } from 'docx';
 import { saveAs } from 'file-saver';
-import { RESUME } from './resume.data';
+import { RESUME, ResumeJob, ResumeProject, ResumeRole } from './resume.data';
 
 @Injectable({ providedIn: 'root' })
 export class ResumeDocxService {
@@ -29,7 +29,9 @@ export class ResumeDocxService {
       contact.phone,
       contact.email,
       contact.website,
-    ].join(' | ');
+    ]
+      .filter(Boolean)
+      .join(' | ');
 
     const children: Paragraph[] = [
       new Paragraph({
@@ -57,62 +59,38 @@ export class ResumeDocxService {
         children: [new TextRun({ text: RESUME.summary, size: 20 })],
       }),
       this.sectionHeading('Technical Skills'),
-      ...RESUME.skills.flatMap((category) => [
-        new Paragraph({
-          children: [
-            new TextRun({ text: `${category.label}: `, bold: true, size: 20 }),
-            new TextRun({ text: category.items, size: 20 }),
-          ],
-        }),
-      ]),
+      ...RESUME.skills.map(
+        (category) =>
+          new Paragraph({
+            children: [
+              new TextRun({ text: `${category.label}: `, bold: true, size: 20 }),
+              new TextRun({ text: category.items, size: 20 }),
+            ],
+          }),
+      ),
       new Paragraph({ spacing: { after: 120 }, children: [] }),
       this.sectionHeading('Professional Experience'),
-      ...RESUME.experience.flatMap((job) => [
-        this.jobHeader(job.employer, job.location, job.dates),
-        new Paragraph({
-          children: [
-            new TextRun({ text: `${job.title}`, italics: true, size: 20 }),
-          ],
-        }),
-        ...job.bullets.map(
-          (bullet) =>
-            new Paragraph({
-              bullet: { level: 0 },
-              children: [new TextRun({ text: bullet, size: 20 })],
-            }),
-        ),
-        new Paragraph({ spacing: { after: 80 }, children: [] }),
-      ]),
+      ...RESUME.experience.flatMap((job) => this.buildJobParagraphs(job)),
       this.sectionHeading('Projects'),
-      ...RESUME.projects.flatMap((project) => [
-        new Paragraph({
-          children: [
-            new TextRun({ text: project.name, bold: true, size: 20 }),
-            new TextRun({
-              text: ` | ${project.url.replace('https://', '')} | ${project.tech}`,
-              size: 20,
-            }),
-          ],
-        }),
-        new Paragraph({
-          spacing: { after: 80 },
-          children: [new TextRun({ text: project.description, size: 20 })],
-        }),
-      ]),
+      ...RESUME.projects.flatMap((project) =>
+        this.buildProjectParagraphs(project),
+      ),
       this.sectionHeading('Education'),
-      this.jobHeader(
-        RESUME.education.school,
-        RESUME.education.location,
+      this.rightAlignedRow(
+        [
+          new TextRun({ text: RESUME.education.school, bold: true, size: 20 }),
+          new TextRun({ text: ` | ${RESUME.education.location}`, size: 20 }),
+        ],
         RESUME.education.date,
       ),
       new Paragraph({
-        children: [
-          new TextRun({ text: RESUME.education.degree, size: 20 }),
-        ],
-      }),
-      new Paragraph({
         spacing: { after: 120 },
-        children: [new TextRun({ text: RESUME.education.minor, size: 20 })],
+        children: [
+          new TextRun({
+            text: `${RESUME.education.degree} · ${RESUME.education.minor}`,
+            size: 20,
+          }),
+        ],
       }),
       this.sectionHeading('Certifications'),
       ...RESUME.certifications.map(
@@ -129,6 +107,60 @@ export class ResumeDocxService {
     return new Document({
       sections: [{ children }],
     });
+  }
+
+  private buildJobParagraphs(job: ResumeJob): Paragraph[] {
+    return [
+      this.employerHeader(job.employer, job.location),
+      ...job.roles.flatMap((role) => this.buildRoleParagraphs(role)),
+      new Paragraph({ spacing: { after: 80 }, children: [] }),
+    ];
+  }
+
+  private buildRoleParagraphs(role: ResumeRole): Paragraph[] {
+    const bullets = role.bullets ?? [];
+    return [
+      this.rightAlignedRow(
+        [new TextRun({ text: role.title, italics: true, size: 20 })],
+        role.dates,
+        bullets.length === 0 ? { before: 40 } : undefined,
+      ),
+      ...bullets.map(
+        (bullet) =>
+          new Paragraph({
+            bullet: { level: 0 },
+            children: [new TextRun({ text: bullet, size: 20 })],
+          }),
+      ),
+    ];
+  }
+
+  private buildProjectParagraphs(project: ResumeProject): Paragraph[] {
+    const bullets = project.bullets ?? [];
+    return [
+      this.projectHeader(project),
+      new Paragraph({
+        spacing: { after: 60 },
+        children: [
+          new TextRun({
+            text: project.description,
+            italics: true,
+            size: 20,
+          }),
+        ],
+      }),
+      ...bullets.map(
+        (b) =>
+          new Paragraph({
+            bullet: { level: 0 },
+            children: [
+              new TextRun({ text: `${b.lead}: `, bold: true, size: 20 }),
+              new TextRun({ text: b.text, size: 20 }),
+            ],
+          }),
+      ),
+      new Paragraph({ spacing: { after: 80 }, children: [] }),
+    ];
   }
 
   private sectionHeading(text: string): Paragraph {
@@ -153,12 +185,35 @@ export class ResumeDocxService {
     });
   }
 
-  private jobHeader(
-    employer: string,
-    location: string,
-    dates: string,
+  private employerHeader(employer: string, location: string): Paragraph {
+    return new Paragraph({
+      children: [
+        new TextRun({ text: employer, bold: true, size: 20 }),
+        new TextRun({ text: ` | ${location}`, size: 20 }),
+      ],
+    });
+  }
+
+  private projectHeader(project: ResumeProject): Paragraph {
+    return this.rightAlignedRow(
+      [
+        new TextRun({ text: project.name, bold: true, size: 20 }),
+        new TextRun({
+          text: ` | ${project.url.replace('https://', '')}`,
+          size: 20,
+        }),
+      ],
+      project.tech,
+    );
+  }
+
+  private rightAlignedRow(
+    leftRuns: TextRun[],
+    rightText: string,
+    spacing?: { before?: number; after?: number },
   ): Paragraph {
     return new Paragraph({
+      spacing,
       tabStops: [
         {
           type: TabStopType.RIGHT,
@@ -166,10 +221,9 @@ export class ResumeDocxService {
         },
       ],
       children: [
-        new TextRun({ text: employer, bold: true, size: 20 }),
-        new TextRun({ text: ` | ${location}`, size: 20 }),
+        ...leftRuns,
         new TextRun({ children: [new Tab()] }),
-        new TextRun({ text: dates, size: 20 }),
+        new TextRun({ text: rightText, size: 20 }),
       ],
     });
   }
