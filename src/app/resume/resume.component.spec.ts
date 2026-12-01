@@ -44,7 +44,8 @@ describe('ResumeComponent', () => {
 
     expect(pdfLink).toBeTruthy();
     expect(pdfLink?.getAttribute('download')).toBe('Evan_Alexander_Resume.pdf');
-    expect(docxBtn?.textContent).toContain('Download Resume (DOCX)');
+    expect(pdfLink?.textContent).toContain('PDF');
+    expect(docxBtn?.textContent).toContain('DOCX');
   });
 
   it('should render all 5 skill categories, experience roles, and ahprice project bullets', () => {
@@ -82,6 +83,45 @@ describe('ResumeComponent', () => {
     ) as HTMLButtonElement;
     docxBtn.click();
     expect(resumeDocxService.download).toHaveBeenCalled();
+  });
+
+  it('should copy email and display "Email copied!" toast when clicking the email address', async () => {
+    const copySpy = spyOn(component, 'copyEmail').and.callThrough();
+    const writeTextSpy = jasmine
+      .createSpy('writeText')
+      .and.returnValue(Promise.resolve());
+    const ownClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: writeTextSpy },
+      configurable: true,
+    });
+
+    try {
+      const emailBtn = fixture.nativeElement.querySelector(
+        '.email-copy-link',
+      ) as HTMLButtonElement | null;
+      expect(emailBtn).toBeTruthy();
+      expect(emailBtn?.textContent?.trim()).toBe(RESUME.contact.email);
+      expect(fixture.nativeElement.querySelector('.copy-toast')).toBeNull();
+
+      emailBtn!.click();
+      expect(copySpy).toHaveBeenCalled();
+
+      await copySpy.calls.mostRecent().returnValue;
+      fixture.detectChanges();
+
+      expect(writeTextSpy).toHaveBeenCalledWith(RESUME.contact.email);
+      const toast = fixture.nativeElement.querySelector('.copy-toast');
+      expect(toast).toBeTruthy();
+      expect(toast?.textContent?.trim()).toBe('Email copied!');
+    } finally {
+      if (ownClipboard) {
+        Object.defineProperty(navigator, 'clipboard', ownClipboard);
+      } else {
+        delete (navigator as unknown as Record<string, unknown>)['clipboard'];
+      }
+    }
   });
 });
 

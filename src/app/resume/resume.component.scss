@@ -5,43 +5,76 @@
 }
 
 .download-row {
+  position: absolute;
+  top: 16px;
+  right: 22px;
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-
-  button { color: #2563ab; border-color: #2563ab; }
+  gap: 6px;
 }
 
-.pdf-btn {
-  background-color: #1e3a5f;
-  color: #fff;
+.download-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #4c1d95;
+  background: rgba(91, 33, 182, 0.06);
+  border: 1px solid rgba(91, 33, 182, 0.22);
+  border-radius: 6px;
   text-decoration: none;
+  cursor: pointer;
+  transition: 0.15s ease;
+
+  &:hover {
+    color: var(--heading-ink);
+    background: rgba(91, 33, 182, 0.14);
+    border-color: rgba(91, 33, 182, 0.45);
+    text-decoration: none;
+  }
 }
 
 .resume-header {
   text-align: center;
   margin-bottom: 24px;
-
-  h1 { margin: 0; color: #1e3a5f; font-size: 2.3rem; }
-  .subtitle { margin: 8px 0 0; color: #2563ab; font-size: 1.15rem; }
-  .contact-line { margin: 10px 0 0; }
 }
 
-a {
-  color: #2563eb;
+h1 { margin: 0; color: var(--heading-ink); font-size: 2.3rem; }
+.subtitle { margin: 8px 0 0; color: var(--accent-ink); font-size: 1.15rem; }
+.contact-line { margin: 10px 0 0; }
+
+a, .email-copy-link {
+  color: var(--accent-link);
   text-decoration: none;
-  &:hover { text-decoration: underline; }
+  &:hover { color: var(--accent-link-hover); text-decoration: underline; }
+}
+
+.email-copy-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
 
 section {
   margin-bottom: 22px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #3b82c4;
-  &:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-  h3 { margin: 0 0 10px; color: #2563ab; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  border-bottom: 1px solid var(--divider-ink);
+  &:last-child { border: 0; margin: 0; padding: 0; }
   p { margin: 6px 0; line-height: 1.55; }
+}
+
+h3 {
+  margin: 0 0 10px;
+  color: var(--accent-ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .job + .job { margin-top: 18px; }
@@ -54,8 +87,8 @@ section {
   flex-wrap: wrap;
 }
 
-.employer { color: #1e3a5f; }
-.role-title, .sub-role { font-style: italic; color: #2563ab; }
+.employer { color: var(--heading-ink); }
+.role-title, .sub-role { font-style: italic; color: var(--accent-ink); }
 .sub-role { margin-top: 10px; }
 .project-description { margin: 4px 0 8px; font-style: italic; }
 .degree { margin: 4px 0 0; font-style: italic; }
@@ -67,4 +100,10 @@ li { margin-bottom: 6px; line-height: 1.5; }
 
 @media (max-width: 768px) {
   #content-card { padding: 28px 22px; font-size: 1rem; }
+
+  .download-row {
+    position: static;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
 }

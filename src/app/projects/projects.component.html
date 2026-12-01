@@ -17,7 +17,7 @@
             </h2>
             <p class="tagline">{{ project.tagline }}</p>
           </div>
-          <a *ngIf="project.showVisitLink !== false" class="visit-link" [href]="project.url" target="_blank"
+          <a *ngIf="project.showVisitLink !== false" class="visit-pill" [href]="project.url" target="_blank"
             rel="noopener noreferrer">Visit site →</a>
         </div>
 
@@ -32,6 +32,29 @@
             <strong>{{ item.lead }}:</strong> {{ item.text }}
           </li>
         </ul>
+
+        <ng-container *ngIf="project.architecture as arch">
+          <button
+            type="button"
+            class="arch-toggle"
+            [attr.aria-expanded]="isArchitectureOpen(project.name)"
+            (click)="toggleArchitecture(project.name)"
+          >
+            {{ isArchitectureOpen(project.name) ? 'Hide system architecture ▴' : 'View system architecture ▾' }}
+          </button>
+          <div class="arch-box" *ngIf="isArchitectureOpen(project.name)">
+            <div class="arch-flow">
+              <ng-container *ngFor="let node of arch.nodes; let last = last">
+                <div class="arch-node">
+                  <strong>{{ node.title }}</strong>
+                  <span>{{ node.detail }}</span>
+                </div>
+                <span class="arch-arrow" *ngIf="!last" aria-hidden="true">⇄</span>
+              </ng-container>
+            </div>
+            <div class="arch-footer">{{ arch.footer }}</div>
+          </div>
+        </ng-container>
 
         <div class="screenshots" *ngIf="project.images?.length">
           <figure *ngFor="let image of project.images">
