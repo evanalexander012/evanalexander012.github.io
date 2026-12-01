@@ -1,4 +1,6 @@
 <div id="all-content" [class.home-active]="isHomeRoute">
+  <div #cursorGlow class="cursor-glow" aria-hidden="true"></div>
+  <div #cursorDots class="cursor-dots" aria-hidden="true"></div>
   <header>
     <nav id="nav-container" aria-label="Primary navigation">
       <a
@@ -14,30 +16,35 @@
   <main id="body">
     <router-outlet></router-outlet>
   </main>
+  <footer id="footer">
+    <div id="social-links">
+      <a
+        href="https://www.linkedin.com/in/evan-a-23b60810b/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Evan Alexander on LinkedIn"
+        title="Evan Alexander on LinkedIn">
+        <fa-icon [icon]="faLinkedin" size="xl" aria-hidden="true"></fa-icon>
+      </a>
+      <a
+        href="https://github.com/evanalexander012/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Evan Alexander on GitHub"
+        title="Evan Alexander on GitHub">
+        <fa-icon [icon]="faGithub" size="xl" aria-hidden="true"></fa-icon>
+      </a>
+      <span class="email-action">
+        <button
+          type="button"
+          class="social-btn"
+          (click)="copyEmail()"
+          aria-label="Copy email address"
+          title="Copy evanalexander012@gmail.com">
+          <fa-icon [icon]="faEnvelope" size="xl" aria-hidden="true"></fa-icon>
+        </button>
+        <span class="copy-toast" role="status" aria-live="polite" *ngIf="emailCopied">Email copied!</span>
+      </span>
+    </div>
+  </footer>
 </div>
-<footer id="footer">
-  <div id="social-links">
-    <a
-      href="https://www.linkedin.com/in/evan-a-23b60810b/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Evan Alexander on LinkedIn"
-      title="Evan Alexander on LinkedIn">
-      <fa-icon [icon]="faLinkedin" size="2x" aria-hidden="true"></fa-icon>
-    </a>
-    <a
-      href="https://github.com/evanalexander012/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Evan Alexander on GitHub"
-      title="Evan Alexander on GitHub">
-      <fa-icon [icon]="faGithub" size="2x" aria-hidden="true"></fa-icon>
-    </a>
-    <a
-      href="mailto:evanalexander012@gmail.com"
-      aria-label="Email Evan Alexander"
-      title="Email Evan Alexander">
-      <fa-icon [icon]="faEnvelope" size="2x" aria-hidden="true"></fa-icon>
-    </a>
-  </div>
-</footer>

@@ -20,7 +20,7 @@ describe('ProjectsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should list ahprice first with public-safe details, highlights, and 2 screenshots', () => {
+  it('should list ahprice first with public-safe details, 3 highlights, and 2 screenshots without a stat strip', () => {
     expect(component.projects.length).toBe(3);
 
     const lead = component.projects[0];
@@ -28,22 +28,62 @@ describe('ProjectsComponent', () => {
     expect(lead.url).toBe('https://ahprice.com');
     expect(lead.showVisitLink).toBeTrue();
     expect(lead.tech.length).toBe(8);
-    expect(lead.highlights?.length).toBe(4);
+    expect(lead.highlights?.length).toBe(3);
+    expect(lead.architecture?.nodes.length).toBe(5);
     expect(lead.images?.length).toBe(2);
 
     const serializedLead = JSON.stringify(lead).toLowerCase();
     expect(serializedLead).not.toContain('github.com');
 
-    const firstCard: HTMLElement = fixture.nativeElement.querySelector('.project-card');
+    const cards: NodeListOf<HTMLElement> = fixture.nativeElement.querySelectorAll('.project-card');
+    expect(cards.length).toBe(3);
+
+    const firstCard = cards[0];
     expect(firstCard.textContent).toContain('ahprice');
     expect(firstCard.textContent?.toLowerCase()).not.toContain('github.com');
     const links = Array.from(firstCard.querySelectorAll('a'));
     expect(links.some((a) => a.href.toLowerCase().includes('github'))).toBeFalse();
+    expect(firstCard.querySelector('.visit-pill')).toBeTruthy();
     expect(firstCard.querySelectorAll('.tech-chip').length).toBe(8);
-    expect(firstCard.querySelectorAll('.highlights li').length).toBe(4);
+    expect(firstCard.querySelector('.stat-grid')).toBeNull();
+    expect(firstCard.querySelectorAll('.highlights li').length).toBe(3);
 
-    expect(component.projects[1].name).toBe('Pack Buddy');
+    const packBuddy = component.projects[1];
+    expect(packBuddy.name).toBe('Pack Buddy');
+    expect(packBuddy.highlights?.length).toBe(2);
+    expect(cards[1].querySelectorAll('.highlights li').length).toBe(2);
+
     expect(component.projects[2].name).toBe('evanjayalexander.com');
+  });
+
+  it('should keep system architecture hidden by default and toggle on .arch-toggle click', () => {
+    const firstCard: HTMLElement = fixture.nativeElement.querySelector('.project-card');
+    const toggle = firstCard.querySelector('.arch-toggle') as HTMLButtonElement;
+
+    expect(toggle).toBeTruthy();
+    expect(component.isArchitectureOpen('ahprice')).toBeFalse();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.textContent).toContain('View system architecture');
+    expect(firstCard.querySelector('.arch-box')).toBeNull();
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(component.isArchitectureOpen('ahprice')).toBeTrue();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(toggle.textContent).toContain('Hide system architecture');
+
+    const archBox = firstCard.querySelector('.arch-box');
+    expect(archBox).toBeTruthy();
+    expect(archBox?.querySelectorAll('.arch-node').length).toBe(5);
+    expect(archBox?.querySelectorAll('.arch-arrow').length).toBe(4);
+    expect(archBox?.querySelector('.arch-footer')?.textContent).toContain('AI Context Layer');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(component.isArchitectureOpen('ahprice')).toBeFalse();
+    expect(firstCard.querySelector('.arch-box')).toBeNull();
   });
 
   it('should open lightbox on screenshot click and close on closeLightbox() or Escape key', () => {

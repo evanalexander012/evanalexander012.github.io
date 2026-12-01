@@ -13,6 +13,11 @@ export interface ProjectHighlight {
   text: string;
 }
 
+export interface ProjectArchitecture {
+  nodes: { title: string; detail: string }[];
+  footer: string;
+}
+
 export interface Project {
   name: string;
   tagline: string;
@@ -20,6 +25,7 @@ export interface Project {
   description: string;
   tech: string[];
   highlights?: ProjectHighlight[];
+  architecture?: ProjectArchitecture;
   images?: ProjectImage[];
   showVisitLink?: boolean;
 }
@@ -33,6 +39,7 @@ export interface Project {
 })
 export class ProjectsComponent {
   activeImage: ProjectImage | null = null;
+  expandedArch = new Set<string>();
 
   readonly projects: Project[] = [
     {
@@ -41,7 +48,7 @@ export class ProjectsComponent {
       url: 'https://ahprice.com',
       showVisitLink: true,
       description:
-        'Live multi-runtime gaming auction-house market analytics and pricing platform spanning a Python HTTP/MCP server, Rust auth/entitlements sidecar, desktop sync helper, SQLite WAL databases, and an in-game Lua addon — engineered with a custom cross-harness context-engineering and multi-agent development workflow.',
+        'Live auction-house market analytics platform built across Python, Rust, Lua, and SQLite — engineered with a custom multi-agent AI workflow.',
       tech: [
         'Python',
         'Rust',
@@ -54,22 +61,29 @@ export class ProjectsComponent {
       ],
       highlights: [
         {
-          lead: '3-Tier Codebase Workflow Index',
-          text: 'Symbol-anchored, token-bounded Markdown index (Tier 0 router, 7 domain maps, 28 execution-spine cards across 139 files and 193 symbols) cutting agent discovery overhead from 15k–40k to <2,000 tokens per lookup.',
+          lead: 'Context-Engineered Codebase',
+          text: '3-tier symbol-anchored index (139 files / 193 symbols) with deterministic Python drift validation.',
         },
         {
-          lead: 'Deterministic Index Compiler & Drift Governance',
-          text: 'Pure Python 3 stdlib compiler/validator (<0.5s, zero deps) generating a reverse-lookup manifest with ±25-line anchor tolerances, git-diff staleness checks, and self-test release gating.',
+          lead: 'Cross-Harness AI Pipeline',
+          text: 'Shared multi-agent specs, tiered model routing, and automated PR reviews across Claude, Cursor, Codex, and Gemini.',
         },
         {
-          lead: 'Cross-Harness Multi-Agent Pipeline & Automated PR Review',
-          text: 'Shared subagent specs across Claude Code, Cursor, Codex, and Gemini with tiered model routing, reusable agent skills, and unattended GitHub-triggered AI PR reviews.',
-        },
-        {
-          lead: 'Full-Stack Production Systems',
-          text: 'On-site Stripe Embedded Checkout/webhooks, signed Pro API & isolated MCP handshakes in the Rust auth sidecar, guild-gated Discord Bot DM price alerts, an in-game Lua mailbox panel, and a local Python/Playwright regression suite.',
+          lead: 'Full-Stack Production',
+          text: 'Stripe Embedded Checkout, Rust auth/MCP sidecar, Discord DM alerts, Lua mailbox panel, and Playwright E2E suite.',
         },
       ],
+      architecture: {
+        nodes: [
+          { title: 'In-Game Lua Addon', detail: 'Scans · Tooltips · Mailbox' },
+          { title: 'Desktop Sync Helper', detail: 'Win/macOS/Linux Bridge' },
+          { title: 'Python HTTP & MCP', detail: 'Analytics & Agent Tools' },
+          { title: 'Rust Auth Sidecar', detail: 'Signed API · Stripe Billing' },
+          { title: 'SQLite WAL + Discord', detail: 'Time-Series & DM Alerts' },
+        ],
+        footer:
+          'AI Context Layer: 3-Tier Symbol-Anchored Index (139 files / 193 symbols) · Deterministic Validator · Multi-Agent PR Review',
+      },
       images: [
         {
           src: 'assets/projects/ahprice-landing.png',
@@ -86,9 +100,19 @@ export class ProjectsComponent {
       tagline: 'Backpacking Trip Planner',
       url: 'https://packbuddy.net',
       description:
-        'Pack Buddy helps your group balance gear across hikers, track pack weight, and export a clean distribution before you hit the trail. Plan trips locally or sign in to sync and share.',
+        'Group backpacking planner that balances shared gear weight across hikers and exports clean packing lists.',
       tech: ['Angular', 'TypeScript', '.NET', 'SQL', 'Azure'],
       showVisitLink: true,
+      highlights: [
+        {
+          lead: 'Fair Weight Distribution',
+          text: 'Balances shared group gear across hikers by target base-weight and carrying capacity.',
+        },
+        {
+          lead: 'Local-First + Cloud Sync',
+          text: 'Instant zero-signup browser planning with optional .NET API & Azure SQL sync for shared trips.',
+        },
+      ],
       images: [
         {
           src: 'assets/projects/pack-buddy-landing.png',
@@ -110,6 +134,18 @@ export class ProjectsComponent {
       showVisitLink: false,
     },
   ];
+
+  toggleArchitecture(name: string): void {
+    if (this.expandedArch.has(name)) {
+      this.expandedArch.delete(name);
+    } else {
+      this.expandedArch.add(name);
+    }
+  }
+
+  isArchitectureOpen(name: string): boolean {
+    return this.expandedArch.has(name);
+  }
 
   openLightbox(image: ProjectImage): void {
     this.activeImage = image;

@@ -2,14 +2,21 @@
   <div id="content-card" class="page-card">
     <div class="download-row">
       <a
-        mat-flat-button
-        class="pdf-btn"
+        class="download-chip"
         [href]="pdfUrl"
         download="Evan_Alexander_Resume.pdf"
-        >Download Resume (PDF)</a
+        aria-label="Download Resume as PDF"
+        title="Download PDF"
+        >↓ PDF</a
       >
-      <button mat-stroked-button type="button" (click)="downloadResume()">
-        Download Resume (DOCX)
+      <button
+        type="button"
+        class="download-chip"
+        (click)="downloadResume()"
+        aria-label="Download Resume as DOCX"
+        title="Download DOCX"
+      >
+        ↓ DOCX
       </button>
     </div>
 
@@ -19,7 +26,18 @@
         <p class="subtitle">{{ resume.title }}</p>
         <p class="contact-line">
           {{ resume.contact.location }} |
-          <a [href]="'mailto:' + resume.contact.email">{{ resume.contact.email }}</a>
+          <span class="email-action">
+            <button
+              type="button"
+              class="email-copy-link"
+              (click)="copyEmail()"
+              aria-label="Copy email address"
+              title="Click to copy email"
+            >
+              {{ resume.contact.email }}
+            </button>
+            <span class="copy-toast" role="status" aria-live="polite" *ngIf="emailCopied">Email copied!</span>
+          </span>
           |
           <a
             [href]="resume.contact.websiteUrl"
